@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ef">
+  <title>Room20 — A quieter kind of chat</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <canvas id="wallpaper-canvas" aria-hidden="true"></canvas>
+  <div class="aurora aurora-sage" aria-hidden="true"></div>
+  <div class="aurora aurora-rose" aria-hidden="true"></div>
+  <div class="aurora aurora-gold" aria-hidden="true"></div>
+
+  <section id="wake-screen" class="wake-screen" aria-live="polite">
+    <div class="wake-card glass">
+      <span class="wake-orb" aria-hidden="true"></span>
+      <p>Waking up chat server...</p>
+    </div>
+  </section>
+
+  <main class="app-shell">
+    <section id="lobby" class="lobby glass">
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true">r.</div>
+        <div>
+          <p class="eyebrow">A small space to catch up</p>
+          <h1>Room<span>20</span></h1>
+        </div>
+      </header>
+      <p class="intro">Make a little room for conversation.</p>
+
+      <div id="lobby-error" class="notice notice-error" role="alert" hidden></div>
+      <div id="lobby-info" class="notice notice-info" role="status" hidden></div>
+
+      <button id="create-room" class="create-card" type="button">
+        <span class="create-icon" aria-hidden="true">+</span>
+        <span>
+          <strong>Create a new group</strong>
+          <small>Start a room and invite your people</small>
+        </span>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </button>
+
+      <div class="divider"><span>or join one</span></div>
+      <form id="join-form" class="join-form">
+        <label for="room-code">Group ID</label>
+        <div class="join-row">
+          <input id="room-code" name="room-code" type="text" placeholder="room98765"
+                 pattern="room[0-9]{5}" maxlength="9" autocomplete="off" required>
+          <button class="button button-primary" type="submit">Join <span aria-hidden="true">→</span></button>
+        </div>
+        <small class="field-hint">Ask a friend for their 9-character group ID.</small>
+      </form>
+
+      <footer class="lobby-footer">
+        <span class="online-dot"></span>
+        <span>Text-only · Up to 20 people</span>
+      </footer>
+    </section>
+
+    <section id="chat" class="chat glass" hidden>
+      <header class="chat-header">
+        <div class="room-heading">
+          <div class="room-symbol" aria-hidden="true">✳</div>
+          <div>
+            <p class="eyebrow">Your group</p>
+            <div class="room-id-row">
+              <strong id="room-id-label">room00000</strong>
+              <button id="copy-room" class="icon-button copy-button" type="button" aria-label="Copy group ID" title="Copy group ID">▢</button>
+            </div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="user-badge">
+            <span>You</span>
+            <strong id="user-id-label">user-0000@000</strong>
+            <button id="copy-user" class="icon-button" type="button" aria-label="Copy your user ID" title="Copy your user ID">▢</button>
+          </div>
+          <span id="connection-status" class="connection-status" role="status"><i></i> Connecting</span>
+          <button id="members-toggle" class="button button-quiet" type="button" aria-expanded="false">
+            <span class="online-dot"></span><span id="online-count">0 / 20</span><span class="members-label">Members</span>
+          </button>
+          <button id="leave-room" class="button button-quiet leave-button" type="button">Leave</button>
+        </div>
+      </header>
+
+      <div class="chat-layout">
+        <section class="conversation">
+          <aside id="members-panel" class="members-panel" hidden>
+            <div class="member-group">
+              <h2>Online <span id="online-list-count">0</span></h2>
+              <ul id="online-list" class="member-list"></ul>
+            </div>
+            <div class="member-group">
+              <h2>Offline <span id="offline-list-count">0</span></h2>
+              <ul id="offline-list" class="member-list member-list-offline"></ul>
+            </div>
+          </aside>
+
+          <div id="messages" class="messages" aria-label="Chat messages" aria-live="polite">
+            <div class="conversation-start">
+              <span class="start-star" aria-hidden="true">✳</span>
+              <strong>A fresh conversation</strong>
+              <span>Say hello when you’re ready.</span>
+            </div>
+          </div>
+          <button id="new-messages" class="new-messages" type="button" hidden>↓ New messages</button>
+
+          <div class="composer-wrap">
+            <div id="typing-indicator" class="typing-indicator" aria-live="polite" hidden></div>
+            <form id="composer" class="composer">
+              <textarea id="message-input" rows="1" maxlength="1000" placeholder="Write something kind..."
+                        aria-label="Write a message" disabled></textarea>
+              <button id="send-message" class="send-button" type="submit" aria-label="Send message" disabled>
+                <span aria-hidden="true">↑</span>
+              </button>
+            </form>
+            <div class="composer-hint"><span>Enter to send</span><span>Shift + Enter for a new line</span></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="https://js.pusher.com/8.4.0/pusher.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
