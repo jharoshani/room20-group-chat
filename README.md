@@ -2,6 +2,10 @@
 
 A small, text-only group chat built with FastAPI, vanilla JavaScript, and Pusher Channels. Rooms, message history, and presence are held in memory and are lost when the server restarts. Run one server worker/instance.
 
+## Backend layout
+
+The backend is organized under `room20/`: `config.py` holds limits and configuration, `state.py` owns the in-memory stores, `room_service.py` handles room membership and cleanup, `realtime.py` handles Pusher communication, and `routes/` groups HTTP endpoints by feature. `models.py` contains request/response models, `middleware.py` bounds request bodies, and `app.py` assembles the FastAPI application. Keep `main.py` as the application entry point (`main:app`).
+
 ## Local setup
 
 1. Create a Pusher Channels app in the Pusher dashboard. Enable presence-channel webhooks for `member_added` and `member_removed`, and point the webhook URL at `https://YOUR_HOST/api/pusher/webhook`. Pusher must be able to reach this URL; for local end-to-end testing, expose the local server through an HTTPS tunnel and configure that public URL.

@@ -40,7 +40,7 @@ class FakePusher:
 @pytest.fixture
 def test_client(monkeypatch: pytest.MonkeyPatch):
     fake_pusher = FakePusher()
-    monkeypatch.setattr(main, "pusher_client", fake_pusher)
+    monkeypatch.setattr(main.realtime, "pusher_client", fake_pusher)
     with TestClient(main.app) as client:
         yield client, fake_pusher
     main.rooms.clear()
