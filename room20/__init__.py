@@ -1,1 +1,1 @@
-"""Room20 chat application package."""
+"""Vetro chat application package."""

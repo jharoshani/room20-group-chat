@@ -1,4 +1,4 @@
-# Room20
+# Vetro
 
 A small, text-only group chat built with FastAPI, vanilla JavaScript, and Pusher Channels. Rooms, message history, and presence are held in memory and are lost when the server restarts. Run one server worker/instance.
 

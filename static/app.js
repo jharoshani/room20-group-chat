@@ -54,7 +54,7 @@
   };
 
   function getColorKey() {
-    const storageKey = "room20-color-key";
+    const storageKey = "vetro-color-key";
     let value = localStorage.getItem(storageKey);
     if (!/^[0-9a-f]{32}$/.test(value || "")) {
       const bytes = new Uint8Array(16);
@@ -129,7 +129,7 @@
         // The reservation will expire automatically if the leave request is unavailable.
       }
     }
-    if (error.status === 404) sessionStorage.removeItem("room20-room-id");
+    if (error.status === 404) sessionStorage.removeItem("vetro-room-id");
     state.token = null;
     state.userId = null;
     state.roomId = null;
@@ -166,7 +166,7 @@
       state.typingUsers.clear();
       state.offlineMembers = [];
       state.historyLoaded = false;
-      sessionStorage.setItem("room20-room-id", state.roomId);
+      sessionStorage.setItem("vetro-room-id", state.roomId);
       els.roomLabel.textContent = state.roomId;
       els.userLabel.textContent = state.userId;
       els.messages.replaceChildren();
@@ -195,7 +195,7 @@
       state.token = null;
       state.userId = null;
       state.roomId = null;
-      if (error.status === 404) sessionStorage.removeItem("room20-room-id");
+      if (error.status === 404) sessionStorage.removeItem("vetro-room-id");
     } finally {
       els.create.disabled = false;
       els.joinForm.querySelector("button").disabled = false;
@@ -509,7 +509,7 @@
     } catch (error) {
       displayError(error, "Could not update room presence; disconnecting anyway.");
     }
-    if (roomId) sessionStorage.removeItem("room20-room-id");
+    if (roomId) sessionStorage.removeItem("vetro-room-id");
     disposePusher();
     state.roomId = null;
     state.userId = null;
@@ -694,7 +694,7 @@
       els.wake.hidden = true;
     }
 
-    const rememberedRoom = sessionStorage.getItem("room20-room-id");
+    const rememberedRoom = sessionStorage.getItem("vetro-room-id");
     if (rememberedRoom && /^room\d{5}$/.test(rememberedRoom)) enterRoom(rememberedRoom);
   }
 

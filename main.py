@@ -1,4 +1,4 @@
-"""Compatibility entry point for running the Room20 FastAPI application."""
+"""Compatibility entry point for running the Vetro FastAPI application."""
 
 from room20.app import app
 from room20.config import (

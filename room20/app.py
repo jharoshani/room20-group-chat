@@ -26,7 +26,7 @@ async def lifespan(_: FastAPI):
         await asyncio.gather(*tasks, return_exceptions=True)
 
 
-app = FastAPI(title="Room20 Group Chat", lifespan=lifespan)
+app = FastAPI(title="Vetro Group Chat", lifespan=lifespan)
 app.add_middleware(BoundedBodyMiddleware)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 app.include_router(system.router)
